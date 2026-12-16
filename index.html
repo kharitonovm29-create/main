@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Aesthetic Studio Notes</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --card: #FFFFFF;
+    --text: #262322;
+    --muted: #8A817C;
+    --border: #E5DFD7;
+    --rose: #E5989B;
+    --rose-light: #F9E5E8;
+    --sage: #84A59D;
+    --cream: #F3ECE1;
+    --amber: #F6BD60;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 105px;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .btn-dark { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .page { max-width: 640px; margin: 0 auto; padding: 18px 16px; }
+  .page-title {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    outline: none;
+    margin-bottom: 16px;
+  }
+
+  .block-wrap { position: relative; margin-bottom: 18px; }
+  .block-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .b-ctrl {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .b-text { font-size: 15px; line-height: 1.7; outline: none; padding: 4px; min-height: 26px; }
+  .b-text:empty:before { content: "Напишите текст или выделите слово для оформления..."; color: #B8B0A8; }
+  .hl-pastel { background: var(--rose-light); padding: 1px 5px; border-radius: 4px; }
+  .hl-wavy { text-decoration: underline wavy var(--rose) 2px; text-underline-offset: 4px; }
+  .hl-double { border-bottom: 3px double var(--sage); padding-bottom: 1px; }
+  .hl-dotted { border-bottom: 2px dotted var(--text); padding-bottom: 1px; }
+
+  .h-ribbon {
+    display: inline-block;
+    background: linear-gradient(180deg, transparent 48%, var(--rose-light) 48%);
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 0 10px;
+    outline: none;
+  }
+  .banner-label {
+    background: var(--cream);
+    border: 1.5px solid #B5A898;
+    border-radius: 8px;
+    padding: 8px 20px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    position: relative;
+    outline: none;
+    box-shadow: 0 3px 0 #DFD6C9;
+  }
+  .banner-label::before { content: "✦"; position: absolute; left: 10px; color: var(--rose); font-size: 14px; }
+  .banner-label::after  { content: "✦"; position: absolute; right: 10px; color: var(--rose); font-size: 14px; }
+
+  .frame-cloud {
+    background: #FFFFFF;
+    border: 2px dashed var(--rose);
+    border-radius: 28px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(229, 152, 155, 0.1);
+  }
+  .frame-oval {
+    background: var(--card);
+    border: 3px double #B5A898;
+    border-radius: 40px;
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 15px;
+    outline: none;
+  }
+  .frame-goals {
+    background: var(--card);
+    border: 1.5px solid #D5CEC4;
+    border-radius: 14px;
+    padding: 14px 36px 14px 16px;
+    position: relative;
+  }
+  .frame-goals::after {
+    content: "🌿\A🌸\A🌿";
+    white-space: pre;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .plaque-grid {
+    background-color: #EFECE6;
+    background-image: linear-gradient(#DFDBD2 1px, transparent 1px), linear-gradient(90deg, #DFDBD2 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid #D5CFC4;
+    border-radius: 12px;
+    padding: 16px 18px;
+    position: relative;
+  }
+  .plaque-grid::before { content: "📎"; position: absolute; top: -12px; left: 16px; font-size: 20px; }
+  .plaque-midnight {
+    background: #1B2A4A;
+    color: #F7F3E8;
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1.5px solid #C5A869;
+  }
+  .plaque-content { font-size: 15px; line-height: 1.55; outline: none; }
+
+  .scheme-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 10px;
+    overflow-x: auto;
+  }
+  .tree-container { display: inline-flex; justify-content: center; min-width: 100%; }
+  .tree-node { display: flex; flex-direction: column; align-items: center; padding: 0 6px; }
+  .node-card {
+    background: var(--cream);
+    border: 1.5px solid #8A817C;
+    border-radius: 10px;
+    padding: 7px 12px;
+    min-width: 105px;
+    max-width: 160px;
+    text-align: center;
+  }
+  .node-card[data-style="rose"] { background: #F9EEF0; border-color: #D9777F; }
+  .node-card[data-style="blue"] { background: #EBF1F6; border-color: #4A6FA5; }
+  .node-card[data-style="sage"] { background: #EBF2ED; border-color: #5B8266; }
+  .node-text { font-size: 13px; font-weight: 600; outline: none; }
+  .node-tools { display: flex; justify-content: center; gap: 5px; margin-top: 5px; }
+  .n-mini { background: #fff; border: 1px solid var(--border); border-radius: 5px; font-size: 10px; padding: 1px 5px; color: var(--muted); cursor: pointer; }
+  .children-row { display: flex; justify-content: center; position: relative; padding-top: 18px; }
+  .children-row::before { content: ""; position: absolute; top: 0; left: 50%; width: 1.5px; height: 9px; background: #8A817C; }
+  .child-branch { display: flex; flex-direction: column; align-items: center; position: relative; padding-top: 9px; }
+  .child-branch::before { content: ""; position: absolute; top: 0; left: 50%; width: 1.5px; height: 9px; background: #8A817C; }
+  .child-branch::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: #8A817C; }
+  .child-branch:first-child::after { left: 50%; }
+  .child-branch:last-child::after { right: 50%; }
+  .child-branch:only-child::after { display: none; }
+
+  .tracker-card {
+    background: var(--card);
+    border: 1.5px solid #D5CEC4;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .tracker-tag {
+    background: var(--rose-light);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .habit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .habit-table th { color: var(--muted); font-weight: 600; padding-bottom: 6px; font-size: 11px; }
+  .habit-table td { padding: 5px 2px; text-align: center; }
+  .habit-table td:first-child { text-align: left; font-weight: 500; outline: none; }
+  .dot-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #B5A898;
+    display: inline-block;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .dot-check.active {
+    background: var(--rose);
+    border-color: var(--rose);
+  }
+
+  .sched-row {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+  }
+  .sched-time { width: 85px; color: var(--muted); font-weight: 600; outline: none; }
+  .sched-task { flex: 1; outline: none; }
+
+  .mood-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mood-faces { display: flex; gap: 10px; }
+  .mood-btn {
+    font-size: 22px;
+    opacity: 0.35;
+    cursor: pointer;
+    transition: 0.15s;
+    background: none;
+    border: none;
+    padding: 2px;
+  }
+  .mood-btn.selected { opacity: 1; transform: scale(1.2); }
+
+  .fancy-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 15px;
+  }
+  .fancy-bullet { color: var(--rose); font-weight: 700; cursor: pointer; user-select: none; }
+
+  .divider-block { text-align: center; color: var(--muted); font-size: 15px; letter-spacing: 5px; padding: 4px 0; }
+
+  .dock {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #262322;
+    border-radius: 20px;
+    padding: 8px 12px;
+    display: flex;
+    gap: 6px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    z-index: 30;
+    max-width: 95vw;
+    overflow-x: auto;
+  }
+  .dock-btn {
+    background: none;
+    border: none;
+    color: #FAF8F5;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 6px 9px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .dock-btn.primary { background: var(--rose); color: #262322; }
+
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 40;
+    display: none;
+    align-items: flex-end;
+  }
+  .sheet-overlay.open { display: flex; }
+  .sheet {
+    background: var(--bg);
+    width: 100%;
+    max-height: 78vh;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 16px 30px;
+    overflow-y: auto;
+  }
+  .cat-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin: 14px 0 8px; }
+  .grid-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gal-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .gal-item strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .gal-item span { font-size: 11px; color: var(--muted); }
+
+  .sidebar { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 50; display: none; }
+  .sidebar.open { display: block; }
+  .sidebar-box { width: 260px; height: 100%; background: var(--bg); padding: 20px 14px; }
+  .note-link { padding: 10px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 14px; display: flex; justify-content: space-between; cursor: pointer; }
+  .note-link.active { background: var(--cream); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="btn" onclick="toggleSidebar()">☰ Листы</button>
+  <span style="font-family:Georgia,serif; font-weight:700; font-size:18px;">Aesthetic Planner</span>
+  <button class="btn btn-dark" onclick="newNote()">+ Новый</button>
+</header>
+
+<main class="page">
+  <input type="text" class="page-title" id="noteTitle" placeholder="Название листа..." oninput="saveTitle(this.value)">
+  <div id="blocksArea"></div>
+</main>
+
+<div class="dock">
+  <button class="dock-btn primary" onclick="openGallery()">＋ Элемент</button>
+  <button class="dock-btn" onclick="formatText('hl-pastel')">🖍 Маркер</button>
+  <button class="dock-btn" onclick="formatText('hl-wavy')">〰 Волна</button>
+  <button class="dock-btn" onclick="formatText('hl-double')">═ Двойная</button>
+  <button class="dock-btn" onclick="formatText('hl-dotted')">┈ Точки</button>
+</div>
+
+<div class="sheet-overlay" id="galleryModal" onclick="if(event.target===this) closeGallery()">
+  <div class="sheet">
+    <div style="text-align:center; font-weight:700; font-size:16px;">Добавить на лист</div>
+
+    <div class="cat-title">Схемы и текст</div>
+    <div class="grid-gallery">
+      <div class="gal-item" onclick="insertBlock('scheme')"><strong>⑂ Схема со связями</strong><span>Дерево с линиями и ветками</span></div>
+      <div class="gal-item" onclick="insertBlock('text')"><strong>¶ Обычный текст</strong><span>Для записей и маркеров</span></div>
+      <div class="gal-item" onclick="insertBlock('h-ribbon')"><strong>🎀 Заголовок-лента</strong><span>Подчеркнут пастелью</span></div>
+      <div class="gal-item" onclick="insertBlock('banner')"><strong>✦ Баннер-плашка</strong><span>Фигурная рамка заголовка</span></div>
+    </div>
+
+    <div class="cat-title">Рамки, дудлы и плашки</div>
+    <div class="grid-gallery">
+      <div class="gal-item" onclick="insertBlock('frame-cloud')"><strong>☁ Рамка-облачко</strong><span>Пунктирное облако</span></div>
+      <div class="gal-item" onclick="insertBlock('frame-oval')"><strong>⭕ Двойной овал</strong><span>Винтажная рамка</span></div>
+      <div class="gal-item" onclick="insertBlock('frame-goals')"><strong>🌿 Блок с веточкой</strong><span>Как карточка Goals</span></div>
+      <div class="gal-item" onclick="insertBlock('plaque-grid')"><strong>📎 Плашка в клетку</strong><span>Со скрепкой</span></div>
+      <div class="gal-item" onclick="insertBlock('plaque-midnight')"><strong>🌙 Ночная плашка</strong><span>Синяя с золотом</span></div>
+      <div class="gal-item" onclick="insertBlock('fancy-list')"><strong>♡ Фигурный список</strong><span>Стрелки, сердца, звезды</span></div>
+    </div>
+
+    <div class="cat-title">Планер и трекеры</div>
+    <div class="grid-gallery">
+      <div class="gal-item" onclick="insertBlock('habit')"><strong>⭕ Трекер привычек</strong><span>Кружочки Пн–Вс</span></div>
+      <div class="gal-item" onclick="insertBlock('schedule')"><strong>🕒 Расписание</strong><span>План дня по часам</span></div>
+      <div class="gal-item" onclick="insertBlock('mood')"><strong>😊 Настроение дня</strong><span>Выбор смайлика</span></div>
+      <div class="gal-item" onclick="insertBlock('divider-floral')"><strong>🌿 Разделитель</strong><span>Веточки и сердечко</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar" onclick="if(event.target===this) toggleSidebar()">
+  <div class="sidebar-box">
+    <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:12px;">МОИ ЛИСТЫ</div>
+    <div id="pagesList"></div>
+  </div>
+</div>
+
+<script>
+  const nodeStyles = ['default', 'rose', 'blue', 'sage'];
+  const bullets = ['♡', '➔', '✦', '❀', '☆'];
+
+  const demoData = [{
+    id: 'sheet1',
+    title: 'Мой эстетичный планер',
+    blocks: [
+      {
+        type: 'scheme',
+        tree: {
+          id: 'r1', text: 'Главный фокус', style: 'rose',
+          children: [
+            { id: 'c1', text: 'Учеба и идеи', style: 'default', children: [] },
+            { id: 'c2', text: 'Привычки', style: 'sage', children: [] }
+          ]
+        }
+      },
+      {
+        type: 'habit',
+        habits: [
+          { name: 'Пить воду', days: [true, true, false, true, false, false, false] },
+          { name: 'Чтение 20 мин', days: [true, false, true, false, false, false, false] }
+        ]
+      },
+      { type: 'mood', selected: 1 },
+      { type: 'frame-cloud', content: 'Маленькие шаги каждый день приводят к большим переменам ♡' }
+    ]
+  }];
+
+  let notes = JSON.parse(localStorage.getItem('aesthetic_planner_v2')) || demoData;
+  let currentId = notes[0].id;
+
+  function save() { localStorage.setItem('aesthetic_planner_v2', JSON.stringify(notes)); }
+  function getNote() { return notes.find(n => n.id === currentId) || notes[0]; }
+
+  function render() {
+    const note = getNote();
+    currentId = note.id;
+    document.getElementById('noteTitle').value = note.title;
+    const area = document.getElementById('blocksArea');
+    area.innerHTML = '';
+
+    note.blocks.forEach((b, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'block-wrap';
+      let inner = '';
+
+      if (b.type === 'text') {
+        inner = `<div class="b-text" contenteditable="true" onblur="updateVal(${idx}, 'content', this.innerHTML)">${b.content}</div>`;
+      } else if (b.type === 'h-ribbon') {
+        inner = `<div class="h-ribbon" contenteditable="true" onblur="updateVal(${idx}, 'content', this.innerText)">${b.content}</div>`;
+      } else if (b.type === 'banner') {
+        inner = `<div class="banner-label" contenteditable="true" onblur="updateVal(${idx}, 'content', this.innerText)">${b.content}</div>`;
+      } else if (b.type === 'frame-cloud') {
+        inner = `<div class="frame-cloud" contenteditable="true" onblur="updateVal(${idx}, 'content', this.innerHTML)">${b.content}</div>`;
+      } else if (b.type === 'frame-oval') {
+        inner = `<div class="frame-oval" contenteditable="true" onblur="updateVal(${idx}, 'content', this.innerHTML)">${b.content}</div>`;
+      } else if (b.type === 'frame-goals') {
+        inner = `<div class="frame-goals"><div class="plaque-content" contenteditable="true" onblur="updateVal(${idx}, 'content', this.innerHTML)">${b.content}</div></div>`;
+      } else if (b.type === 'plaque-grid' || b.type === 'plaque-midnight') {
+        inner = `<div class="${b.type}"><div class="plaque-content" contenteditable="true" onblur="updateVal(${idx}, 'content', this.innerHTML)">${b.content}</div></div>`;
+      } else if (b.type === 'divider-floral') {
+        inner = `<div class="divider-block">🌿 · · ♡ · · 🌿</div>`;
+      } else if (b.type === 'scheme') {
+        inner = `<div class="scheme-box"><div class="tree-container">${renderTree(b.tree, idx, true)}</div></div>`;
+      } else if (b.type === 'habit') {
+        const rows = b.habits.map((h, hIdx) => `
+          <tr>
+            <td contenteditable="true" onblur="editHabitName(${idx}, ${hIdx}, this.innerText)">${h.name}</td>
+            ${h.days.map((d, dIdx) => `<td><span class="dot-check ${d ? 'active' : ''}" onclick="toggleHabit(${idx}, ${hIdx}, ${dIdx})"></span></td>`).join('')}
+          </tr>
+        `).join('');
+        inner = `
+          <div class="tracker-card">
+            <div class="tracker-header">
+              <span class="tracker-tag">HABIT TRACKER</span>
+              <button class="b-ctrl" onclick="addHabitRow(${idx})">+ привычка</button>
+            </div>
+            <table class="habit-table">
+              <tr><th>Привычка</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr>
+              ${rows}
+            </table>
+          </div>`;
+      } else if (b.type === 'schedule') {
+        const items = b.items.map((it, iIdx) => `
+          <div class="sched-row">
+            <div class="sched-time" contenteditable="true" onblur="editSched(${idx}, ${iIdx}, 'time', this.innerText)">${it.time}</div>
+            <div class="sched-task" contenteditable="true" onblur="editSched(${idx}, ${iIdx}, 'task', this.innerText)">${it.task}</div>
+          </div>
+        `).join('');
+        inner = `
+          <div class="tracker-card">
+            <div class="tracker-header">
+              <span class="tracker-tag">SCHEDULE</span>
+              <button class="b-ctrl" onclick="addSchedRow(${idx})">+ время</button>
+            </div>
+            ${items}
+          </div>`;
+      } else if (b.type === 'mood') {
+        const faces = ['🥳', '😊', '😐', '😔', '😴'];
+        inner = `
+          <div class="mood-box">
+            <span class="tracker-tag">TODAY'S MOOD</span>
+            <div class="mood-faces">
+              ${faces.map((f, fIdx) => `<button class="mood-btn ${b.selected === fIdx ? 'selected' : ''}" onclick="setMood(${idx}, ${fIdx})">${f}</button>`).join('')}
+            </div>
+          </div>`;
+      } else if (b.type === 'fancy-list') {
+        const listHtml = b.items.map((it, lIdx) => `
+          <div class="fancy-list-item">
+            <span class="fancy-bullet" onclick="cycleBullet(${idx}, ${lIdx})">${it.icon}</span>
+            <div style="flex:1; outline:none;" contenteditable="true" onblur="editList(${idx}, ${lIdx}, this.innerHTML)">${it.text}</div>
+          </div>
+        `).join('');
+        inner = `
+          <div class="tracker-card">
+            ${listHtml}
+            <button class="b-ctrl" style="margin-top:6px;" onclick="addListRow(${idx})">+ пункт (нажмите на значок чтобы сменить)</button>
+          </div>`;
+      }
+
+      wrap.innerHTML = `
+        <div class="block-bar">
+          ${idx > 0 ? `<button class="b-ctrl" onclick="moveBlock(${idx}, -1)">↑</button>` : ''}
+          ${idx < note.blocks.length - 1 ? `<button class="b-ctrl" onclick="moveBlock(${idx}, 1)">↓</button>` : ''}
+          <button class="b-ctrl" onclick="delBlock(${idx})">✕</button>
+        </div>
+        ${inner}
+      `;
+      area.appendChild(wrap);
+    });
+  }
+
+  function renderTree(node, bIdx, isRoot) {
+    const chHtml = node.children && node.children.length
+      ? `<div class="children-row">${node.children.map(c => `<div class="child-branch">${renderTree(c, bIdx, false)}</div>`).join('')}</div>`
+      : '';
+    return `
+      <div class="tree-node">
+        <div class="node-card" data-style="${node.style || 'default'}">
+          <div class="node-text" contenteditable="true" onblur="editNode(${bIdx}, '${node.id}', this.innerText)">${node.text}</div>
+          <div class="node-tools">
+            <button class="n-mini" onclick="addBranch(${bIdx}, '${node.id}')">+ ветка</button>
+            <button class="n-mini" onclick="colorNode(${bIdx}, '${node.id}')">🎨</button>
+            ${!isRoot ? `<button class="n-mini" onclick="delNode(${bIdx}, '${node.id}')">×</button>` : ''}
+          </div>
+        </div>
+        ${chHtml}
+      </div>`;
+  }
+  function findNode(tree, id) {
+    if (tree.id === id) return tree;
+    for (let c of tree.children) { const f = findNode(c, id); if (f) return f; }
+    return null;
+  }
+  function editNode(bIdx, id, val) { const n = findNode(getNote().blocks[bIdx].tree, id); if (n) { n.text = val; save(); } }
+  function addBranch(bIdx, id) {
+    const n = findNode(getNote().blocks[bIdx].tree, id);
+    if (n) { n.children.push({ id: 'n' + Date.now(), text: 'Пункт', style: 'default', children: [] }); save(); render(); }
+  }
+  function colorNode(bIdx, id) {
+    const n = findNode(getNote().blocks[bIdx].tree, id);
+    if (n) { n.style = nodeStyles[(nodeStyles.indexOf(n.style || 'default') + 1) % nodeStyles.length]; save(); render(); }
+  }
+  function delNode(bIdx, id) {
+    const prune = (t) => { t.children = t.children.filter(c => c.id !== id); t.children.forEach(prune); };
+    prune(getNote().blocks[bIdx].tree); save(); render();
+  }
+
+  function toggleHabit(bIdx, hIdx, dIdx) { getNote().blocks[bIdx].habits[hIdx].days[dIdx] = !getNote().blocks[bIdx].habits[hIdx].days[dIdx]; save(); render(); }
+  function editHabitName(bIdx, hIdx, val) { getNote().blocks[bIdx].habits[hIdx].name = val; save(); }
+  function addHabitRow(bIdx) { getNote().blocks[bIdx].habits.push({ name: 'Новая привычка', days: [false,false,false,false,false,false,false] }); save(); render(); }
+
+  function editSched(bIdx, iIdx, key, val) { getNote().blocks[bIdx].items[iIdx][key] = val; save(); }
+  function addSchedRow(bIdx) { getNote().blocks[bIdx].items.push({ time: '12:00', task: 'Новая задача' }); save(); render(); }
+
+  function setMood(bIdx, fIdx) { getNote().blocks[bIdx].selected = fIdx; save(); render(); }
+
+  function cycleBullet(bIdx, lIdx) {
+    const it = getNote().blocks[bIdx].items[lIdx];
+    it.icon = bullets[(bullets.indexOf(it.icon) + 1) % bullets.length];
+    save(); render();
+  }
+  function editList(bIdx, lIdx, val) { getNote().blocks[bIdx].items[lIdx].text = val; save(); }
+  function addListRow(bIdx) { getNote().blocks[bIdx].items.push({ icon: '♡', text: 'Новый пункт' }); save(); render(); }
+
+  function openGallery() { document.getElementById('galleryModal').classList.add('open'); }
+  function closeGallery() { document.getElementById('galleryModal').classList.remove('open'); }
+
+  function insertBlock(type) {
+    const note = getNote();
+    if (type === 'scheme') {
+      note.blocks.push({ type: 'scheme', tree: { id: 'r' + Date.now(), text: 'Тема', style: 'rose', children: [
+        { id: 'c' + (Date.now()+1), text: 'Ветка 1', style: 'default', children: [] },
+        { id: 'c' + (Date.now()+2), text: 'Ветка 2', style: 'default', children: [] }
+      ]}});
+    } else if (type === 'habit') {
+      note.blocks.push({ type: 'habit', habits: [{ name: 'Утренняя рутина', days: [false,false,false,false,false,false,false] }] });
+    } else if (type === 'schedule') {
+      note.blocks.push({ type: 'schedule', items: [{ time: '09:00', task: 'Начало дня' }, { time: '14:00', task: 'Важное дело' }] });
+    } else if (type === 'mood') {
+      note.blocks.push({ type: 'mood', selected: 1 });
+    } else if (type === 'fancy-list') {
+      note.blocks.push({ type: 'fancy-list', items: [{ icon: '♡', text: 'Идея первая' }, { icon: '➔', text: 'Следующий шаг' }] });
+    } else if (type === 'divider-floral') {
+      note.blocks.push({ type });
+    } else {
+      note.blocks.push({ type, content: 'Нажмите, чтобы написать свой текст...' });
+    }
+    save(); closeGallery(); render();
+  }
+
+  function formatText(cls) {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) { alert('Выделите слово пальцем в тексте и нажмите на стиль'); return; }
+    const span = document.createElement('span');
+    span.className = cls;
+    sel.getRangeAt(0).surroundContents(span);
+    sel.removeAllRanges();
+  }
+
+  function updateVal(idx, key, val) { getNote().blocks[idx][key] = val; save(); }
+  function delBlock(idx) { getNote().blocks.splice(idx, 1); save(); render(); }
+  function moveBlock(idx, dir) {
+    const arr = getNote().blocks;
+    const temp = arr[idx];
+    arr[idx] = arr[idx + dir];
+    arr[idx + dir] = temp;
+    save(); render();
+  }
+  function saveTitle(val) { getNote().title = val; save(); }
+
+  function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    sb.classList.toggle('open');
+    if (sb.classList.contains('open')) {
+      document.getElementById('pagesList').innerHTML = notes.map(n => `
+        <div class="note-link ${n.id === currentId ? 'active' : ''}" onclick="switchNote('${n.id}')">
+          <span>${n.title || 'Без названия'}</span>
+          ${notes.length > 1 ? `<span onclick="event.stopPropagation(); removeNote('${n.id}')">✕</span>` : ''}
+        </div>
+      `).join('');
+    }
+  }
+  function switchNote(id) { currentId = id; toggleSidebar(); render(); }
+  function newNote() {
+    const n = { id: 'note' + Date.now(), title: '', blocks: [{ type: 'text', content: '' }] };
+    notes.unshift(n); currentId = n.id; save(); render();
+  }
+  function removeNote(id) {
+    notes = notes.filter(n => n.id !== id);
+    if (currentId === id) currentId = notes[0].id;
+    save(); toggleSidebar(); render();
+  }
+
+  render();
+</script>
+</body>
+</html>
